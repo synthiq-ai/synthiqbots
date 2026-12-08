@@ -63,7 +63,7 @@ jobs:
         include:
           - os: macos-15
             out: WoW-Voice-Command.dmg
-          - os: windows-latest
+          - os: [self-hosted, windows]
             out: WoWVoiceCommand.exe
     defaults:
       run:
