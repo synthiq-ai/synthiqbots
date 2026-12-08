@@ -33,7 +33,7 @@ jobs:
   prepare-release:
     name: Create draft for installer transfer
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","Linux","X64","synthiq-ci"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - name: Create staging release
@@ -124,7 +124,7 @@ jobs:
     name: Publish rolling release
     needs: [prepare-release, build]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","Linux","X64","synthiq-ci"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - name: Download built installers
