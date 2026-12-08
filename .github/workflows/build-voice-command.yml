@@ -61,7 +61,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
+          - os: [self-hosted, macos]
             out: WoW-Voice-Command.dmg
           - os: [self-hosted, windows]
             out: WoWVoiceCommand.exe
